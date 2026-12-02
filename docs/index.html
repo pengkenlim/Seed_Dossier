@@ -1,0 +1,499 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Seed Dossier</title>
+  <link rel="icon" type="image/png" href="images/Logo.png">
+  <link rel="shortcut icon" type="image/png" href="images/Logo.png">
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css"
+  >
+  <style>
+    :root {
+      color-scheme: light;
+      --pico-background-color: #f7f8ef;
+      --pico-color: #284437;
+      --pico-muted-color: #667565;
+      --pico-muted-border-color: #bdcbae;
+      --pico-primary: #5f7f65;
+      --pico-primary-hover: #284437;
+      --pico-card-background-color: #e8efdf;
+      --pico-card-border-color: #bdcbae;
+    }
+
+    body {
+      min-height: 100vh;
+      background: #f7f8ef;
+      color: #284437;
+    }
+
+    body > main {
+      min-height: 100vh;
+      padding-block: 0 3rem;
+    }
+
+    .landing-hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      padding-bottom: 2rem;
+    }
+
+    .landing-bottom {
+      width: 100%;
+      text-align: center;
+    }
+
+    .landing-bottom header {
+      margin-bottom: 1.25rem;
+    }
+
+    .landing-logo {
+      display: block;
+      width: min(144px, 32vw);
+      height: auto;
+      margin: 0 auto 0.75rem;
+      object-fit: contain;
+    }
+
+    .landing-bottom h1 {
+      color: #1f3a2d;
+      font-weight: 750;
+    }
+
+    .landing-bottom header p {
+      color: #4f6155;
+      font-weight: 600;
+      margin-bottom: 0;
+    }
+
+    .search-wrap {
+      position: relative;
+      max-width: 48rem;
+      margin-inline: auto;
+    }
+
+    #search {
+      margin-bottom: 0;
+      background: #e8efdf;
+      border: 1px solid #bdcbae;
+      color: #284437;
+    }
+
+    #search:focus {
+      background: #dce8d1;
+      border-color: #5f7f65;
+      box-shadow: 0 0 0 3px #dce8d1;
+    }
+
+    #search::placeholder {
+      color: #667565;
+      opacity: 0.7;
+    }
+
+    #suggestions {
+      position: absolute;
+      z-index: 10;
+      top: calc(100% + 0.5rem);
+      right: 0;
+      left: 0;
+      max-height: min(24rem, 45vh);
+      overflow-y: auto;
+      border: 1px solid #bdcbae;
+      border-radius: 8px;
+      background: #e8efdf;
+      box-shadow: var(--pico-box-shadow);
+      text-align: left;
+    }
+
+    .suggestion {
+      display: grid;
+      gap: 0.15rem;
+      padding: 0.75rem 1rem;
+      border-bottom: 1px solid var(--pico-muted-border-color);
+      text-decoration: none;
+      color: #284437;
+    }
+
+    .suggestion:hover {
+      background: #dce8d1;
+    }
+
+    .suggestion:last-child {
+      border-bottom: 0;
+    }
+
+    .suggestion strong {
+      color: #5f7f65;
+    }
+
+    .suggestion span {
+      color: #284437;
+      font-weight: 600;
+    }
+
+    .suggestion small {
+      color: #667565;
+    }
+
+    .suggestion-empty {
+      color: #667565;
+      padding: 0.75rem 1rem;
+    }
+
+    .variety-inventory {
+      max-width: 64rem;
+      margin-inline: auto;
+    }
+
+    .variety-inventory > h2 {
+      color: #1f3a2d;
+      text-align: center;
+      margin-bottom: 1.5rem;
+    }
+
+    .variety-group {
+      margin-bottom: 2rem;
+    }
+
+    .variety-group summary {
+      display: grid;
+      gap: 0.25rem;
+      padding: 1rem 1.25rem;
+      background: #e8efdf;
+      border: 1px solid #bdcbae;
+      border-radius: 8px;
+      color: #1f3a2d;
+      font-size: 1.35rem;
+      font-weight: 700;
+      cursor: pointer;
+      list-style: none;
+    }
+
+    .variety-group summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .variety-group summary::after {
+      content: "+";
+      justify-self: end;
+      grid-row: 1 / span 2;
+      grid-column: 2;
+      align-self: center;
+      color: #5f7f65;
+      font-size: 1.5rem;
+    }
+
+    .variety-group[open] summary {
+      background: #dce8d1;
+      border-bottom-left-radius: 0;
+      border-bottom-right-radius: 0;
+    }
+
+    .variety-group[open] summary::after {
+      content: "−";
+    }
+
+    .variety-group summary small {
+      display: block;
+      color: #667565;
+      font-size: 0.875rem;
+      font-weight: 400;
+    }
+
+    .variety-table-wrap {
+      padding: 0.75rem;
+      border: 1px solid #bdcbae;
+      border-top: 0;
+      border-radius: 0 0 8px 8px;
+      background: #e8efdf;
+    }
+
+    .variety-group table {
+      background: #e8efdf;
+      border: 1px solid #bdcbae;
+    }
+
+    .variety-group th {
+      background: #dce8d1;
+      color: #284437;
+      border-color: #bdcbae;
+    }
+
+    .variety-group td {
+      background: #e8efdf;
+      color: #284437;
+      border-color: #bdcbae;
+    }
+
+    @media (max-width: 720px) {
+      body > main {
+        padding-inline: 1rem;
+      }
+
+      .landing-hero {
+        min-height: 100svh;
+        align-items: flex-end;
+        padding-bottom: 1.5rem;
+      }
+
+      .landing-logo {
+        width: min(112px, 36vw);
+        margin-bottom: 0.5rem;
+      }
+
+      .landing-bottom header {
+        margin-bottom: 1rem;
+      }
+
+      .landing-bottom h1 {
+        font-size: 2rem;
+      }
+
+      .landing-bottom header p {
+        font-size: 0.95rem;
+      }
+
+      #suggestions {
+        max-height: 40vh;
+      }
+
+      .variety-inventory {
+        margin-top: 1rem;
+      }
+
+      .variety-inventory > h2 {
+        font-size: 1.5rem;
+      }
+
+      .variety-group summary {
+        padding: 0.85rem 1rem;
+        font-size: 1.05rem;
+      }
+
+      .variety-table-wrap {
+        overflow-x: auto;
+      }
+
+      .variety-group table {
+        min-width: 32rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <div class="landing-hero">
+      <div class="landing-bottom">
+      <header>
+        <img class="landing-logo" src="images/Logo.png" alt="Seed Dossier logo">
+        <h1>Seed Dossier</h1>
+        <p>Search seed varieties by ID, species, description, remarks, or seed source.</p>
+      </header>
+
+      <div class="search-wrap">
+        <input
+          id="search"
+          type="search"
+          role="combobox"
+          aria-label="Search seed varieties"
+          aria-controls="suggestions"
+          aria-expanded="false"
+          aria-autocomplete="list"
+          placeholder="Try Lettuce, Cai Xin, or Company z"
+          autocomplete="off"
+        >
+
+        <div id="suggestions" role="listbox" aria-label="Variety suggestions" hidden></div>
+      </div>
+      </div>
+    </div>
+
+    <section class="variety-inventory" aria-labelledby="variety-inventory-heading">
+      <h2 id="variety-inventory-heading">Varieties listed by taxonomy</h2>
+      
+        <details class="variety-group">
+          <summary>
+            <span>Brassica rapa subsp. chinensis</span>
+            <small>subspecies · NCBI Tax ID: <a href="https://www.ncbi.nlm.nih.gov/datasets/taxonomy/93385/" target="_blank" rel="noopener">93385</a></small>
+          </summary>
+          <div class="variety-table-wrap">
+            <table>
+            <thead>
+              <tr>
+                <th scope="col">Variety ID</th>
+                <th scope="col">Description</th>
+              </tr>
+            </thead>
+              <tbody>
+            <tr>
+              <td><a href="varieties/Xiao_Bai_Cai_1.html">Xiao_Bai_Cai_1</a></td>
+              <td>Green stem</td>
+            </tr>
+            
+            <tr>
+              <td><a href="varieties/Xiao_Bai_Cai_2.html">Xiao_Bai_Cai_2</a></td>
+              <td>Green stem</td>
+            </tr>
+            </tbody>
+            </table>
+          </div>
+        </details>
+        
+        <details class="variety-group">
+          <summary>
+            <span>Brassica rapa var. parachinensis</span>
+            <small>varietas · NCBI Tax ID: <a href="https://www.ncbi.nlm.nih.gov/datasets/taxonomy/320797/" target="_blank" rel="noopener">320797</a></small>
+          </summary>
+          <div class="variety-table-wrap">
+            <table>
+            <thead>
+              <tr>
+                <th scope="col">Variety ID</th>
+                <th scope="col">Description</th>
+              </tr>
+            </thead>
+              <tbody>
+            <tr>
+              <td><a href="varieties/Cai_Xin_1.html">Cai_Xin_1</a></td>
+              <td>Hong Kong cai xin</td>
+            </tr>
+            
+            <tr>
+              <td><a href="varieties/Cai_Xin_2.html">Cai_Xin_2</a></td>
+              <td>Cai Xin Hua</td>
+            </tr>
+            </tbody>
+            </table>
+          </div>
+        </details>
+        
+        <details class="variety-group">
+          <summary>
+            <span>Lactuca sativa</span>
+            <small>species · NCBI Tax ID: <a href="https://www.ncbi.nlm.nih.gov/datasets/taxonomy/4236/" target="_blank" rel="noopener">4236</a></small>
+          </summary>
+          <div class="variety-table-wrap">
+            <table>
+            <thead>
+              <tr>
+                <th scope="col">Variety ID</th>
+                <th scope="col">Description</th>
+              </tr>
+            </thead>
+              <tbody>
+            <tr>
+              <td><a href="varieties/Lettuce_1.html">Lettuce_1</a></td>
+              <td>Red oak</td>
+            </tr>
+            
+            <tr>
+              <td><a href="varieties/Lettuce_2.html">Lettuce_2</a></td>
+              <td>Romaine</td>
+            </tr>
+            
+            <tr>
+              <td><a href="varieties/Lettuce_3.html">Lettuce_3</a></td>
+              <td>Batavia</td>
+            </tr>
+            </tbody>
+            </table>
+          </div>
+        </details>
+        
+    </section>
+  </main>
+
+  <script id="seed-data" type="application/json">[{"Taxa_ID": "93385", "Taxa_rank": "subspecies", "Taxa_SciName": "Brassica rapa subsp. chinensis", "Variety_ID": "Xiao_Bai_Cai_1", "Description": "Green stem", "Indoor_Marketable_Weight_grams": "100", "Indoor_Height_cm": "10", "Indoor_Canopy_Diameter_cm": "25", "Indoor_n_Leaves": "9", "Indoor_Brix": "2.8", "Outdoor_Marketable_Weight_grams": "25", "Outdoor_Height_cm": "7", "Outdoor_Canopy_Diameter_cm": "16", "Outdoor_n_Leaves": "8", "Outdoor_Brix": "3.4", "Remarks": ">20% higher yield", "Seed_Source": "Company x"}, {"Taxa_ID": "93385", "Taxa_rank": "subspecies", "Taxa_SciName": "Brassica rapa subsp. chinensis", "Variety_ID": "Xiao_Bai_Cai_2", "Description": "Green stem", "Indoor_Marketable_Weight_grams": "80", "Indoor_Height_cm": "11", "Indoor_Canopy_Diameter_cm": "27", "Indoor_n_Leaves": "7", "Indoor_Brix": "2.7", "Outdoor_Marketable_Weight_grams": "28", "Outdoor_Height_cm": "6", "Outdoor_Canopy_Diameter_cm": "17", "Outdoor_n_Leaves": "7", "Outdoor_Brix": "3.6", "Remarks": ">10% higher yield", "Seed_Source": "Company y"}, {"Taxa_ID": "320797", "Taxa_rank": "varietas", "Taxa_SciName": "Brassica rapa var. parachinensis", "Variety_ID": "Cai_Xin_1", "Description": "Hong Kong cai xin", "Indoor_Marketable_Weight_grams": "110", "Indoor_Height_cm": "12", "Indoor_Canopy_Diameter_cm": "28", "Indoor_n_Leaves": "8", "Indoor_Brix": "2.6", "Outdoor_Marketable_Weight_grams": "29", "Outdoor_Height_cm": "5", "Outdoor_Canopy_Diameter_cm": "18", "Outdoor_n_Leaves": "5", "Outdoor_Brix": "3.7", "Remarks": "Compact, leafy", "Seed_Source": "Company z"}, {"Taxa_ID": "320797", "Taxa_rank": "varietas", "Taxa_SciName": "Brassica rapa var. parachinensis", "Variety_ID": "Cai_Xin_2", "Description": "Cai Xin Hua", "Indoor_Marketable_Weight_grams": "112", "Indoor_Height_cm": "13", "Indoor_Canopy_Diameter_cm": "29", "Indoor_n_Leaves": "9", "Indoor_Brix": "2.5", "Outdoor_Marketable_Weight_grams": "40", "Outdoor_Height_cm": "6.5", "Outdoor_Canopy_Diameter_cm": "19", "Outdoor_n_Leaves": "8", "Outdoor_Brix": "3.8", "Remarks": "Highest brix, late bolting", "Seed_Source": "Company x"}, {"Taxa_ID": "4236", "Taxa_rank": "species", "Taxa_SciName": "Lactuca sativa", "Variety_ID": "Lettuce_1", "Description": "Red oak", "Indoor_Marketable_Weight_grams": "88", "Indoor_Height_cm": "14", "Indoor_Canopy_Diameter_cm": "23", "Indoor_n_Leaves": "15", "Indoor_Brix": "2.4", "Outdoor_Marketable_Weight_grams": "50", "Outdoor_Height_cm": "5.5", "Outdoor_Canopy_Diameter_cm": "15.5", "Outdoor_n_Leaves": "10", "Outdoor_Brix": "3.9", "Remarks": "Fusarium race 3 resistant, seeds primed and coated ", "Seed_Source": "Company y"}, {"Taxa_ID": "4236", "Taxa_rank": "species", "Taxa_SciName": "Lactuca sativa", "Variety_ID": "Lettuce_2", "Description": "Romaine", "Indoor_Marketable_Weight_grams": "70", "Indoor_Height_cm": "16", "Indoor_Canopy_Diameter_cm": "24", "Indoor_n_Leaves": "20", "Indoor_Brix": "2.3", "Outdoor_Marketable_Weight_grams": "60", "Outdoor_Height_cm": "7.5", "Outdoor_Canopy_Diameter_cm": "17.5", "Outdoor_n_Leaves": "15", "Outdoor_Brix": "4", "Remarks": "High level of calcium", "Seed_Source": "Company z"}, {"Taxa_ID": "4236", "Taxa_rank": "species", "Taxa_SciName": "Lactuca sativa", "Variety_ID": "Lettuce_3", "Description": "Batavia", "Indoor_Marketable_Weight_grams": "90", "Indoor_Height_cm": "17", "Indoor_Canopy_Diameter_cm": "22", "Indoor_n_Leaves": "25", "Indoor_Brix": "2.2", "Outdoor_Marketable_Weight_grams": "87", "Outdoor_Height_cm": "8.5", "Outdoor_Canopy_Diameter_cm": "19.5", "Outdoor_n_Leaves": "18", "Outdoor_Brix": "3.1", "Remarks": "Heat tolerant", "Seed_Source": "Company z"}]</script>
+  <script>
+    const varieties = JSON.parse(document.getElementById("seed-data").textContent);
+    const searchInput = document.getElementById("search");
+    const suggestions = document.getElementById("suggestions");
+
+    function escapeHtml(value) {
+      const element = document.createElement("span");
+      element.textContent = String(value ?? "");
+      return element.innerHTML;
+    }
+
+    function matchesQuery(variety, query) {
+      if (!query) {
+        return true;
+      }
+
+      const searchableText = [
+        variety.Variety_ID,
+        variety.Taxa_SciName,
+        variety.Taxa_rank,
+        variety.Description,
+        variety.Remarks,
+        variety.Seed_Source
+      ].join(" ").toLowerCase();
+
+      return searchableText.includes(query);
+    }
+
+    function renderSuggestions() {
+      const query = searchInput.value.trim().toLowerCase();
+
+      if (!query) {
+        suggestions.replaceChildren();
+        suggestions.hidden = true;
+        searchInput.setAttribute("aria-expanded", "false");
+        return;
+      }
+
+      const matches = varieties.filter((variety) => matchesQuery(variety, query));
+
+      if (matches.length === 0) {
+        suggestions.innerHTML = '<div class="suggestion-empty">No varieties found</div>';
+        suggestions.hidden = false;
+        searchInput.setAttribute("aria-expanded", "true");
+        return;
+      }
+
+      suggestions.innerHTML = matches.map((variety) => `
+        <a
+          class="suggestion"
+          role="option"
+          href="varieties/${encodeURIComponent(variety.Variety_ID)}.html"
+        >
+          <strong>${escapeHtml(variety.Taxa_SciName)}</strong>
+          <span>${escapeHtml(variety.Variety_ID)}</span>
+          <small>${escapeHtml(variety.Description)}</small>
+        </a>
+      `).join("");
+      suggestions.hidden = false;
+      searchInput.setAttribute("aria-expanded", "true");
+    }
+
+    searchInput.addEventListener("input", renderSuggestions);
+
+    searchInput.addEventListener("keydown", (event) => {
+      if (event.key === "Enter") {
+        const query = searchInput.value.trim().toLowerCase();
+        const firstMatch = varieties.find((variety) => matchesQuery(variety, query));
+
+        if (firstMatch) {
+          window.location.href = `varieties/${encodeURIComponent(firstMatch.Variety_ID)}.html`;
+        }
+      }
+
+      if (event.key === "Escape") {
+        suggestions.hidden = true;
+        searchInput.setAttribute("aria-expanded", "false");
+      }
+    });
+
+    document.addEventListener("click", (event) => {
+      if (!event.target.closest(".search-wrap")) {
+        suggestions.hidden = true;
+        searchInput.setAttribute("aria-expanded", "false");
+      }
+    });
+  </script>
+</body>
+</html>

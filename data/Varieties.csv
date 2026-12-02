@@ -1,0 +1,8 @@
+﻿Taxa_ID,Taxa_rank,Taxa_SciName,Variety_ID,Description,Indoor_Marketable_Weight_grams,Indoor_Height_cm,Indoor_Canopy_Diameter_cm,Indoor_n_Leaves,Indoor_Brix,Outdoor_Marketable_Weight_grams,Outdoor_Height_cm,Outdoor_Canopy_Diameter_cm,Outdoor_n_Leaves,Outdoor_Brix,Remarks,Seed_Source
+93385,subspecies,Brassica rapa subsp. chinensis,Xiao_Bai_Cai_1,Green stem,100,10,25,9,2.8,25,7,16,8,3.4,>20% higher yield,Company x
+93385,subspecies,Brassica rapa subsp. chinensis,Xiao_Bai_Cai_2,Green stem,80,11,27,7,2.7,28,6,17,7,3.6,>10% higher yield,Company y
+320797,varietas,Brassica rapa var. parachinensis,Cai_Xin_1,Hong Kong cai xin,110,12,28,8,2.6,29,5,18,5,3.7,"Compact, leafy",Company z
+320797,varietas,Brassica rapa var. parachinensis,Cai_Xin_2,Cai Xin Hua,112,13,29,9,2.5,40,6.5,19,8,3.8,"Highest brix, late bolting",Company x
+4236,species,Lactuca sativa,Lettuce_1,Red oak,88,14,23,15,2.4,50,5.5,15.5,10,3.9,"Fusarium race 3 resistant, seeds primed and coated ",Company y
+4236,species,Lactuca sativa,Lettuce_2,Romaine,70,16,24,20,2.3,60,7.5,17.5,15,4,High level of calcium,Company z
+4236,species,Lactuca sativa,Lettuce_3,Batavia,90,17,22,25,2.2,87,8.5,19.5,18,3.1,Heat tolerant,Company z
